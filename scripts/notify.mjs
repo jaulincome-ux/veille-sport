@@ -20,7 +20,8 @@ const payload = entry
   : { title: '📚 Veille sport', body: "La sélection de cette semaine n'a pas pu être générée. Ouvre l'app pour plus de détails.", url: './' };
 
 webpush.setVapidDetails('https://github.com/jaulincome-ux/veille-sport', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
-const headers = { apikey: SUPABASE_SERVICE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_KEY}` };
+// Les nouvelles clés « sb_secret_… » se passent seulement dans l'en-tête apikey.
+const headers = SUPABASE_SERVICE_KEY.startsWith('sb_') ? { apikey: SUPABASE_SERVICE_KEY } : { apikey: SUPABASE_SERVICE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_KEY}` };
 const subs = await (await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?select=endpoint,subscription`, { headers })).json();
 if (!Array.isArray(subs)) { console.error('Lecture des abonnements impossible', subs); process.exit(1); }
 

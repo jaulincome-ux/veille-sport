@@ -180,7 +180,7 @@ async function loadPreferences() {
   if (!url || !key) return local;
   try {
     const res = await fetch(`${url}/rest/v1/preferences?select=sports,interests&limit=1`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      headers: key.startsWith('sb_') ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` },
     });
     const rows = await res.json();
     if (Array.isArray(rows) && rows[0]) return { sports: rows[0].sports ?? [], interests: rows[0].interests ?? [] };
