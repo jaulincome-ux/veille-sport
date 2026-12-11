@@ -1,0 +1,18 @@
+{
+  "name": "veille-sport",
+  "version": "1.0.0",
+  "description": "Veille scientifique hebdomadaire en sciences du sport",
+  "scripts": {
+    "collecte": "node scripts/fetch.mjs",
+    "publier": "node scripts/publish.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "web-push": "^4.0.0"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Veille Sport</title>
+  <meta name="description" content="Veille scientifique hebdomadaire en sciences du sport">
+  <meta name="theme-color" content="#0f3d3e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">📚</span> Veille Sport</div>
+    <select id="weekSelect" aria-label="Semaine"></select>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabbar" role="tablist">
+    <button data-tab="semaine" class="active"><span>🗞️</span>Semaine</button>
+    <button data-tab="sports"><span>🏅</span>Mes sports</button>
+    <button data-tab="biblio"><span>📚</span>Bibliothèque</button>
+    <button data-tab="reglages"><span>⚙️</span>Réglages</button>
+  </nav>
+
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>
